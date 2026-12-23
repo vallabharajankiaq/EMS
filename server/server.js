@@ -3,6 +3,8 @@ import cors from "cors";
 import "dotenv/config";
 import multer from "multer";
 import connectDB from "./config/db.js";
+import authRouter from "./routes/authRouter.js";
+import employeeRouter from "./routes/employeeRoutes.js";
 
 const app = express();
 
@@ -17,6 +19,8 @@ app.use(multer().none());
 app.get("/",(req,res) => {
     res.send('Server is Running');
 })
+app.use("/api/auth", authRouter);
+app.use("/api/employees", employeeRouter);
 
 await connectDB();
 app.listen(PORT, () => {
