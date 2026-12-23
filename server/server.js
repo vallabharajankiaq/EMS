@@ -5,6 +5,7 @@ import multer from "multer";
 import connectDB from "./config/db.js";
 import authRouter from "./routes/authRouter.js";
 import employeeRouter from "./routes/employeeRoutes.js";
+import profileRouter from "./routes/profileRouter.js";
 
 const app = express();
 
@@ -21,6 +22,7 @@ app.get("/",(req,res) => {
 })
 app.use("/api/auth", authRouter);
 app.use("/api/employees", employeeRouter);
+app.use("/api/profile", profileRouter);
 
 await connectDB();
 app.listen(PORT, () => {
