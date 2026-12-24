@@ -6,6 +6,7 @@ import connectDB from "./config/db.js";
 import authRouter from "./routes/authRouter.js";
 import employeeRouter from "./routes/employeeRoutes.js";
 import profileRouter from "./routes/profileRouter.js";
+import attendanceRouter from "./routes/attendanceRouter.js";
 
 const app = express();
 
@@ -23,6 +24,7 @@ app.get("/",(req,res) => {
 app.use("/api/auth", authRouter);
 app.use("/api/employees", employeeRouter);
 app.use("/api/profile", profileRouter);
+app.use("/api/attendance", attendanceRouter);
 
 await connectDB();
 app.listen(PORT, () => {
