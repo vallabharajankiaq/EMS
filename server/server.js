@@ -9,6 +9,7 @@ import profileRouter from "./routes/profileRouter.js";
 import attendanceRouter from "./routes/attendanceRouter.js";
 import leaveRoutes from "./routes/leaveRoutes.js";
 import payslipRoutes from "./routes/payslipRoutes.js";
+import dashboardRoutes from "./routes/dashboardRoutes.js";
 
 const app = express();
 
@@ -29,6 +30,7 @@ app.use("/api/profile", profileRouter);
 app.use("/api/attendance", attendanceRouter);
 app.use("/api/leave", leaveRoutes);
 app.use("/api/payslip", payslipRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 await connectDB();
 app.listen(PORT, () => {
