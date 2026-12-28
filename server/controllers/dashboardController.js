@@ -1,8 +1,8 @@
-import { DEPARTMENTS } from "../constants/Departments";
-import Attendance from "../models/Attendance";
-import Employee from "../models/Employee";
-import LeaveApplication from "../models/LeaveApplication";
-import payslip from "../models/PaySlip";
+import { DEPARTMENTS } from "../constants/Departments.js";
+import Attendance from "../models/Attendance.js";
+import Employee from "../models/Employee.js";
+import LeaveApplication from "../models/LeaveApplication.js";
+import payslip from "../models/PaySlip.js";
 
 // Get dashboard for employee and admin
 // GET /api/dashboard

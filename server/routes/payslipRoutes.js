@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { protect, protectAdmin } from "../middlewares/auth";
-import { createPayslip, getPayslipById, getPayslips } from "../controllers/payslipController";
+import { protect, protectAdmin } from "../middlewares/auth.js";
+import { createPayslip, getPayslipById, getPayslips } from "../controllers/payslipController.js";
 
 const payslipRoutes = Router();
 

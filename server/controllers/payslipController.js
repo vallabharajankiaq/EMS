@@ -1,5 +1,5 @@
-import Employee from "../models/Employee";
-import Payslip from "../models/PaySlip";
+import Employee from "../models/Employee.js";
+import Payslip from "../models/PaySlip.js";
 
 // Create Payslip
 // POST /api/payslips

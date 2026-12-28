@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { protect, protectAdmin } from "../middlewares/auth";
-import { getProfile, updateProfile } from "../controllers/profileController";
+import { protect, protectAdmin } from "../middlewares/auth.js";
+import { getProfile, updateProfile } from "../controllers/profileController.js";
 
 const profileRouter = Router();
 
