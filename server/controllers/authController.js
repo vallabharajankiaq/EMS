@@ -26,8 +26,7 @@ export const login = async (req, res) => {
         }
         const payload = {
             userId: user._id.toString(),
-            role: user.role,
-            password: user.password
+            role: user.role
         }
         const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "7d" });
         return res.json({ user: payload, token });
