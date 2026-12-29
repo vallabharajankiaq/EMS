@@ -11,7 +11,7 @@ export const getEmployees = async (req, res) => {
         if (department) {
             dept.department = department;
         }
-        const employees = (await Employee.find(dept)).toSorted({ createdAt: -1 }).populate("userId", "email role").lean();
+        const employees = (await Employee.find(dept)).sort({ createdAt: -1 }).populate("userId", "email role").lean();
         const result = employees.map((emp) => ({
             ...emp,
             id: emp._id.toString(),
