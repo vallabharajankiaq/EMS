@@ -28,7 +28,7 @@ export const getEmployees = async (req, res) => {
 // POST /api/employees
 export const createEmployee = async (req, res) => {
     try {
-        const { firstName, lastName, email, phone, position, basicSalary, allowances, deductions, joinDate, password, role, bio } = req.body;
+        const { firstName, lastName, email, phone, position, basicSalary, allowances, deductions, joinDate, password, role, bio, department } = req.body;
         if (!email || !password || !firstName || !lastName) {
             return res.status(400).json({ error: "Missing required fields" });
         }
