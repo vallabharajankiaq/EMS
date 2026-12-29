@@ -11,7 +11,7 @@ export const getEmployees = async (req, res) => {
         if (department) {
             dept.department = department;
         }
-        const employees = (await Employee.find(dept)).sort({ createdAt: -1 }).populate("userId", "email role").lean();
+        const employees = await Employee.find(dept).sort({ createdAt: -1 }).populate("userId", "email role").lean();
         const result = employees.map((emp) => ({
             ...emp,
             id: emp._id.toString(),
@@ -19,6 +19,7 @@ export const getEmployees = async (req, res) => {
         }))
         return res.json(result);
     } catch (error) {
+        console.log(error);
         return res.status(500).json({ error: "Failed to fetch employees" })
     }
 }
