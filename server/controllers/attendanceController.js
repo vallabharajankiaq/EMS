@@ -52,7 +52,7 @@ export const clockInOut = async (req, res) => {
             await existing.save();
             return res.json({ success: true, type: "CHECK_OUT", data: existing });
         } else {
-            return res.json({ success: true, type: "CHECK_OUT", data: existing });
+            return res.status(400).json({ error: "Already checked out today" });
         }
     } catch (error) {
         console.error("Attendance Error", error);
